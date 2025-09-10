@@ -1,6 +1,6 @@
 import type { ShortUrl, ClickData } from "./types"
 
-// In-memory database for simplicity
+
 class Database {
   private urls: Map<string, ShortUrl> = new Map()
   private urlsByCode: Map<string, string> = new Map()

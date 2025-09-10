@@ -33,7 +33,6 @@ export default function Home() {
   const [tabValue, setTabValue] = useState(0)
 
   useEffect(() => {
-    // Initialize logging middleware
     initializeLogger({
       apiUrl: "http://20.244.56.144/evaluation-service",
       accessToken: process.env.NEXT_PUBLIC_ACCESS_TOKEN || "",

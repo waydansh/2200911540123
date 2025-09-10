@@ -14,4 +14,3 @@ Object.defineProperty(exports, "BACKEND_PACKAGES", { enumerable: true, get: func
 Object.defineProperty(exports, "FRONTEND_PACKAGES", { enumerable: true, get: function () { return constants_1.FRONTEND_PACKAGES; } });
 Object.defineProperty(exports, "SHARED_PACKAGES", { enumerable: true, get: function () { return constants_1.SHARED_PACKAGES; } });
 Object.defineProperty(exports, "getAllowedPackages", { enumerable: true, get: function () { return constants_1.getAllowedPackages; } });
-//# sourceMappingURL=index.js.map

@@ -27,7 +27,7 @@ const isValidUrl = (url: string): boolean => {
 }
 
 const isValidShortcode = (shortcode: string): boolean => {
-  if (!shortcode) return true // Optional field
+  if (!shortcode) return true 
   return /^[a-zA-Z0-9]{3,10}$/.test(shortcode)
 }
 

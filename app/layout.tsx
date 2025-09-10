@@ -25,7 +25,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
-        {/* Wrapped with Material UI providers and Suspense boundary */}
         <Suspense fallback={<div>Loading...</div>}>
           <AppRouterCacheProvider>
             <ThemeProvider theme={theme}>

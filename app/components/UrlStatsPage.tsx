@@ -72,7 +72,7 @@ export default function UrlStatsPage() {
   }
 
   const fetchStats = async (shortcode: string) => {
-    if (stats[shortcode]) return // Already loaded
+    if (stats[shortcode]) return 
 
     try {
       await Log("frontend", "info", "api", `Fetching stats for ${shortcode}`)

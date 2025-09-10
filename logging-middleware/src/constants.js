@@ -26,4 +26,3 @@ const getAllowedPackages = (stack) => {
     return [];
 };
 exports.getAllowedPackages = getAllowedPackages;
-//# sourceMappingURL=constants.js.map

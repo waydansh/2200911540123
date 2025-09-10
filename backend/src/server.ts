@@ -12,7 +12,7 @@ const server = app.listen(PORT, async () => {
   }
 })
 
-// Graceful shutdown
+
 process.on("SIGTERM", async () => {
   try {
     await Log("backend", "info", "service", "Server shutting down")

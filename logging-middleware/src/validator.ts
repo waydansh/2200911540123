@@ -14,17 +14,17 @@ export const validateLogInput = (
   packageName: string,
   message: string,
 ): { stack: LogStack; level: LogLevel; package: string; message: string } => {
-  // Validate stack
+ 
   if (!ALLOWED_STACKS.includes(stack)) {
     throw new ValidationError(`Invalid stack: ${stack}. Allowed values: ${ALLOWED_STACKS.join(", ")}`)
   }
 
-  // Validate level
+
   if (!ALLOWED_LEVELS.includes(level)) {
     throw new ValidationError(`Invalid level: ${level}. Allowed values: ${ALLOWED_LEVELS.join(", ")}`)
   }
 
-  // Validate package
+  
   const allowedPackages = getAllowedPackages(stack)
   if (!allowedPackages.includes(packageName)) {
     throw new ValidationError(
@@ -32,7 +32,7 @@ export const validateLogInput = (
     )
   }
 
-  // Validate message
+
   if (!message || typeof message !== "string" || message.trim().length === 0) {
     throw new ValidationError("Message is required and must be a non-empty string")
   }

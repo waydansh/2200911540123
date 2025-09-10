@@ -3,7 +3,7 @@ const path = require("path")
 
 const SCREENSHOTS_DIR = path.join(__dirname, "../screenshots")
 
-// Ensure screenshots directory exists
+
 if (!fs.existsSync(SCREENSHOTS_DIR)) {
   fs.mkdirSync(SCREENSHOTS_DIR, { recursive: true })
 }
@@ -103,7 +103,7 @@ const screenshotInstructions = {
   },
 }
 
-// Generate screenshot instructions file
+
 const instructionsContent = `# Screenshot Instructions
 
 This document provides detailed instructions for capturing the required screenshots for the Affordmed evaluation project.
@@ -200,7 +200,6 @@ Target response times for evaluation:
 
 fs.writeFileSync(path.join(SCREENSHOTS_DIR, "README.md"), instructionsContent)
 
-// Generate placeholder screenshot files with instructions
 Object.entries(screenshotInstructions).forEach(([key, screenshot]) => {
   const placeholderContent = `# ${screenshot.title}
 
@@ -243,10 +242,10 @@ Replace this file with the actual screenshot.
   fs.writeFileSync(path.join(SCREENSHOTS_DIR, screenshot.filename.replace(".png", ".md")), placeholderContent)
 })
 
-console.log("📸 Screenshot instructions and placeholders generated!")
-console.log(`📁 Location: ${SCREENSHOTS_DIR}`)
-console.log("📋 Next steps:")
-console.log("   1. Review instructions in screenshots/README.md")
-console.log("   2. Take screenshots using Postman/Insomnia")
-console.log("   3. Replace .md files with actual .png screenshots")
-console.log("   4. Verify all requirements are met")
+console.log(" Screenshot instructions and placeholders generated!")
+console.log(` Location: ${SCREENSHOTS_DIR}`)
+console.log(" Next steps:")
+console.log(" 1. Review instructions in screenshots/README.md")
+console.log(" 2. Take screenshots using Postman/Insomnia")
+console.log(" 3. Replace .md files with actual .png screenshots")
+console.log(" 4. Verify all requirements are met")

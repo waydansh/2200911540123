@@ -10,10 +10,10 @@
 
     async log(stack: string, level: string, packageName: string, message: string): Promise<LogResponse> {
         try {
-        // Validate inputs
+     
         const validatedInput = validateLogInput(stack, level, packageName, message)
 
-        // Prepare request body
+   
         const requestBody: LogRequest = {
             stack: validatedInput.stack,
             level: validatedInput.level,
@@ -21,7 +21,7 @@
             message: validatedInput.message,
         }
 
-        // Make API call
+   
         const response = await fetch(`${this.config.apiUrl}/logs`, {
             method: "POST",
             headers: {
@@ -46,7 +46,7 @@
     }
     }
 
-    // Global logger instance
+
     let globalLogger: Logger | null = null
 
     export const initializeLogger = (config: LoggerConfig): void => {

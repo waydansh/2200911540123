@@ -11,19 +11,19 @@ export const createShortUrl = async (req: Request, res: Response) => {
 
     const { url, validity = 30, shortcode }: CreateShortUrlRequest = req.body
 
-    // Validate URL
+  
     if (!url || !isValidUrl(url)) {
       await Log("backend", "warn", "controller", "Invalid URL provided")
       return res.status(400).json({ error: "Invalid URL format" })
     }
 
-    // Validate validity
+   
     if (validity && (!Number.isInteger(validity) || validity <= 0)) {
       await Log("backend", "warn", "controller", "Invalid validity period")
       return res.status(400).json({ error: "Validity must be a positive integer" })
     }
 
-    // Generate or validate shortcode
+  
     let finalShortCode: string
     if (shortcode) {
       if (!isValidShortCode(shortcode)) {
@@ -36,13 +36,12 @@ export const createShortUrl = async (req: Request, res: Response) => {
       }
       finalShortCode = shortcode
     } else {
-      // Generate unique shortcode
+     
       do {
         finalShortCode = generateShortCode()
       } while (db.shortCodeExists(finalShortCode))
     }
 
-    // Create short URL
     const now = new Date()
     const expiresAt = new Date(now.getTime() + validity * 60 * 1000)
 
@@ -83,13 +82,13 @@ export const redirectToUrl = async (req: Request, res: Response) => {
       return res.status(404).json({ error: "Short URL not found" })
     }
 
-    // Check if expired
+
     if (new Date() > shortUrl.expiresAt) {
       await Log("backend", "warn", "controller", `Short URL expired: ${shortcode}`)
       return res.status(410).json({ error: "Short URL has expired" })
     }
 
-    // Track click
+
     const clickData = {
       timestamp: new Date(),
       referrer: req.get("Referer") || "direct",
